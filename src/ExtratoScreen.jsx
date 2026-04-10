@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import BottomSheet from './BottomSheet'
 import './ExtratoScreen.css'
 
 /* ─── SVG Icons ─── */
@@ -59,9 +60,15 @@ const IconArrowUp = () => (
 
 const IconReceipt = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-    <path d="M14 2H6a2 2 0 00-2 2v16l3-2 2 2 2-2 2 2 2-2 3 2V4a2 2 0 00-2-2z" stroke="#3DB54A" strokeWidth="2" fill="none" strokeLinecap="round"/>
-    <line x1="9" y1="9" x2="15" y2="9" stroke="#3DB54A" strokeWidth="1.8" strokeLinecap="round"/>
-    <line x1="9" y1="13" x2="13" y2="13" stroke="#3DB54A" strokeWidth="1.8" strokeLinecap="round"/>
+    <path d="M14 2H6a2 2 0 00-2 2v16l3-2 2 2 2-2 2 2 2-2 3 2V4a2 2 0 00-2-2z" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round"/>
+    <line x1="9" y1="9" x2="15" y2="9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+    <line x1="9" y1="13" x2="13" y2="13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+  </svg>
+)
+
+const IconSpinnerSmall = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" className="receipt-btn-spinner">
+    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeDasharray="40 20" strokeLinecap="round"/>
   </svg>
 )
 
@@ -134,12 +141,23 @@ const TRANSACTIONS = [
 
 /* ─── Component ─── */
 export default function ExtratoScreen() {
-  const [activeMonth, setActiveMonth] = useState(1) // Fev. 2022
-  const [toast, setToast] = useState(null)
+  const [activeMonth, setActiveMonth]   = useState(1) // Fev. 2022
+  const [toast, setToast]               = useState(null)
+  const [loadingReceipt, setLoadingReceipt] = useState(false)
+  const [sheetOpen, setSheetOpen]       = useState(false)
 
   const showToast = (msg) => {
     setToast(msg)
-    setTimeout(() => setToast(null), 2500)
+    setTimeout(() => setToast(null), 2800)
+  }
+
+  const handleVerComprovante = async () => {
+    if (loadingReceipt) return
+    setLoadingReceipt(true)
+    // Simula fetch do PDF (~1.4s)
+    await new Promise(r => setTimeout(r, 1400))
+    setLoadingReceipt(false)
+    setSheetOpen(true)
   }
 
   return (
@@ -227,9 +245,15 @@ export default function ExtratoScreen() {
               {group.hasReceipt && (
                 <>
                   <div className="tx-divider" />
-                  <button className="receipt-btn" onClick={() => showToast('Comprovante aberto')}>
-                    <IconReceipt />
-                    <span>Ver comprovante</span>
+                  <button
+                    className={`receipt-btn ${loadingReceipt ? 'receipt-btn--loading' : ''}`}
+                    onClick={handleVerComprovante}
+                    disabled={loadingReceipt}
+                  >
+                    {loadingReceipt
+                      ? <><IconSpinnerSmall /><span>Carregando…</span></>
+                      : <><IconReceipt /><span>Ver comprovante</span></>
+                    }
                   </button>
                 </>
               )}
@@ -241,6 +265,14 @@ export default function ExtratoScreen() {
 
       {/* ── TOAST ── */}
       {toast && <div className="toast">{toast}</div>}
+
+      {/* ── BOTTOM SHEET ── */}
+      {sheetOpen && (
+        <BottomSheet
+          onClose={() => setSheetOpen(false)}
+          onToast={showToast}
+        />
+      )}
     </div>
   )
 }

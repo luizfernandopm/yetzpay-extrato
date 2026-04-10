@@ -1,0 +1,198 @@
+/* ════════════════════════════════════
+   BOTTOM SHEET
+   ════════════════════════════════════ */
+
+/* ── Root: fills the phone-screen container ── */
+.sheet-root {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none; /* children opt-in */
+}
+
+/* ── Overlay ── */
+.sheet-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: all;
+  animation: overlayIn 0.28s ease forwards;
+  backdrop-filter: blur(1px);
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Panel ── */
+.sheet-panel {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 88%;
+  pointer-events: all;
+  animation: sheetSlideUp 0.35s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  will-change: transform;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.18);
+}
+
+@keyframes sheetSlideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* Closing animation class */
+.sheet--closing .sheet-panel {
+  animation: sheetSlideDown 0.28s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+}
+
+.sheet--closing .sheet-overlay {
+  animation: overlayOut 0.28s ease forwards !important;
+}
+
+@keyframes sheetSlideDown {
+  from { transform: translateY(0); }
+  to   { transform: translateY(105%); }
+}
+
+@keyframes overlayOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ── Drag handle area ── */
+.sheet-handle-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 0 6px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  flex-shrink: 0;
+}
+.sheet-handle-area:active { cursor: grabbing; }
+
+.sheet-handle-pill {
+  width: 44px;
+  height: 5px;
+  background: #ddd;
+  border-radius: 999px;
+}
+
+/* ── Title bar ── */
+.sheet-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 18px 14px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.sheet-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #1a1a1a;
+  text-transform: uppercase;
+}
+
+.sheet-close-btn {
+  background: #f4f4f4;
+  border: none;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.sheet-close-btn:hover { background: #eaeaea; }
+.sheet-close-btn:active { background: #ddd; }
+
+/* ── Scrollable body ── */
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ddd transparent;
+}
+.sheet-body::-webkit-scrollbar { width: 4px; }
+.sheet-body::-webkit-scrollbar-thumb { background: #ddd; border-radius: 99px; }
+
+/* ── Footer actions ── */
+.sheet-footer {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px 20px;
+  border-top: 1px solid #f0f0f0;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+/* ── Buttons ── */
+.sheet-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 12px;
+  border-radius: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.sheet-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.sheet-btn--secondary {
+  background: #f0faf1;
+  color: #3DB54A;
+  border: 1.8px solid #3DB54A;
+}
+.sheet-btn--secondary:not(:disabled):active {
+  background: #d8f2db;
+}
+
+.sheet-btn--primary {
+  background: #3DB54A;
+  color: #fff;
+}
+.sheet-btn--primary:not(:disabled):hover {
+  background: #35a341;
+}
+.sheet-btn--primary:not(:disabled):active {
+  background: #2d9038;
+  transform: scale(0.97);
+}
+
+/* ── Spinner animation ── */
+.spinner-icon {
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

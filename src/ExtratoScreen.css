@@ -287,13 +287,15 @@
 
 /* Receipt button */
 .receipt-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 7px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 2px 0;
+  padding: 4px 0;
+  color: var(--green);
+  transition: opacity 0.15s;
 }
 .receipt-btn span {
   font-size: 12.5px;
@@ -301,7 +303,22 @@
   color: var(--green);
   letter-spacing: 0.02em;
 }
-.receipt-btn:active { opacity: 0.7; }
+.receipt-btn:not(:disabled):active { opacity: 0.65; }
+
+.receipt-btn--loading {
+  opacity: 0.8;
+  cursor: default;
+}
+
+/* Spinner inside receipt button */
+.receipt-btn-spinner {
+  animation: spinBtn 0.75s linear infinite;
+  color: var(--green);
+  flex-shrink: 0;
+}
+@keyframes spinBtn {
+  to { transform: rotate(360deg); }
+}
 
 /* ── Toast ── */
 .toast {
