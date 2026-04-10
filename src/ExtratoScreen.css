@@ -1,0 +1,330 @@
+/* ════════════════════════════════════
+   EXTRATO DA CARTEIRA – Screen Styles
+   ════════════════════════════════════ */
+
+:root {
+  --green:        #3DB54A;
+  --green-dark:   #2d9e3a;
+  --green-bg:     #3DB54A;
+  --orange:       #F07A18;
+  --gray-bg:      #f0f0f0;
+  --card-bg:      #ffffff;
+  --border:       #e2e2e2;
+  --text-dark:    #1a1a1a;
+  --text-mid:     #555;
+  --text-light:   #999;
+}
+
+/* ── Root layout ── */
+.extrato-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--gray-bg);
+  overflow: hidden;
+}
+
+/* ── Top bar ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 10px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 5;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Sub header ── */
+.sub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: #fff;
+  border-bottom: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+
+.page-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  text-align: center;
+  flex: 1;
+}
+
+.sub-header-spacer {
+  width: 30px; /* mirrors back button width to center title */
+}
+
+/* ── Icon buttons ── */
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+.icon-btn:active { background: #f0f0f0; }
+
+.notif-btn { position: relative; }
+.notif-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  background: #e53935;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+}
+
+/* ── Scrollable content ── */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  padding-bottom: 28px;
+}
+.content::-webkit-scrollbar { display: none; }
+
+/* ── Month tabs ── */
+.months-scroll-wrap {
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 18px 16px 0;
+}
+.months-scroll-wrap::-webkit-scrollbar { display: none; }
+
+.months-row {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+}
+
+.month-tab {
+  padding: 10px 20px;
+  border-radius: 24px;
+  border: 1.8px solid #ccc;
+  background: #fff;
+  color: var(--text-dark);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+  outline: none;
+}
+
+.month-tab--active {
+  background: var(--green-bg);
+  border-color: var(--green-bg);
+  color: #fff;
+  font-weight: 700;
+}
+
+.month-tab:not(.month-tab--active):hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* ── Filter bar ── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 10px;
+  margin-top: 4px;
+}
+
+.filter-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.filter-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.02em;
+}
+
+.filter-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.sort-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-mid);
+}
+
+.sort-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* ── Transaction cards ── */
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 14px 0;
+}
+
+.tx-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 18px 18px 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+}
+
+/* Group date */
+.tx-group-date {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: 0.01em;
+  margin-bottom: 14px;
+}
+
+/* Individual transaction item */
+.tx-item {
+  margin-bottom: 12px;
+}
+.tx-item:last-of-type { margin-bottom: 0; }
+
+.tx-item-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tx-item-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+}
+
+.tx-arrow {
+  margin-top: 2px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tx-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tx-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.tx-date {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-light);
+  letter-spacing: 0.02em;
+}
+
+/* Amounts */
+.tx-amount {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+.tx-amount--in  { color: var(--green); }
+.tx-amount--out { color: var(--orange); }
+
+/* Divider inside card */
+.tx-divider {
+  height: 1px;
+  background: #eee;
+  margin: 14px 0 10px;
+}
+
+/* Receipt button */
+.receipt-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 0;
+}
+.receipt-btn span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 0.02em;
+}
+.receipt-btn:active { opacity: 0.7; }
+
+/* ── Toast ── */
+.toast {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30,30,30,0.88);
+  color: #fff;
+  padding: 11px 24px;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 999;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+  animation: toastAnim 2.5s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes toastAnim {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  12%  { opacity: 1; transform: translateX(-50%) translateY(0); }
+  78%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-4px); }
+}

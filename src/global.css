@@ -1,0 +1,59 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  background: #1c1c1c;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+button, input {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* ── Phone shell (desktop) ── */
+.phone-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.phone-screen {
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  max-height: 100vh;
+  background: #f0f0f0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 520px) {
+  .phone-screen {
+    max-height: 880px;
+    border-radius: 44px;
+    box-shadow:
+      0 0 0 8px #2a2a2a,
+      0 0 0 11px #111,
+      0 40px 100px rgba(0,0,0,0.7);
+  }
+}
